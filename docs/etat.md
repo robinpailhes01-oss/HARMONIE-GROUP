@@ -8,7 +8,7 @@
 - Base compta dans le projet Supabase `harmonie-group` : tables `compta_comptes`, `compta_mouvements`, `compta_regles_marchands` (migrations 003 à 005), rôle `groupe_lecture` (lecture seule). Les 2 comptes Qonto y sont, avec leur solde daté.
 - PR « soldes » : les cartes « Trésorerie (compte principal) » et « TVA à reverser » de l'onglet Groupe lisent `compta_comptes`. Tout le reste reste « Pas branché ». Les virements internes principal ↔ TVA ne comptent jamais dans le CA (Qonto les range à tort en « Chiffre d'affaires »).
 - Compte courant de Mme Cadot et CA Luma (encaissé, TTC, année civile) : mouvements enregistrés dans `compta_mouvements` (colonne `nature`, migration 006) et affichés sur les onglets Groupe et Luma (PR suivante). CA Harmonie Yacht, SumUp, Stripe, Mollie : pas encore classés ; en attente des réponses de Robin.
-- Factures LAYONN INVEST : `F-2026-011` (480 €, V2 Céleste) finalisée et payée : **bonne**. `F-2026-013` (450 € TTC, V1 Céleste) en brouillon, à valider par Robin. **À défaire** : avoir `A-2026-001` (−490 €) et facture `F-2026-012` (490 €), faits à tort (la facture F-2025-001 « prospection » était bonne) ; voir `contexte/decisions.md` du 26/11.
+- Factures LAYONN INVEST : `F-2026-011` (480 €, V2 Céleste) finalisée et payée : **bonne**. `F-2026-013` (450 € TTC, V1 Céleste) finalisée, payée au 03/11/2026 (versement Mollie de 441,20 €), PDF envoyé à Robin. **À défaire** : avoir `A-2026-001` (−490 €) et facture `F-2026-012` (490 €), faits à tort (la facture F-2025-001 « prospection » était bonne) ; voir `contexte/decisions.md` du 26/11.
 
 ## Où on en est
 - **Contexte fusionné** dans `main` le 23/11 (PR #2). La production du tableau de pilotage suit `main`.
@@ -30,3 +30,38 @@
 ## À vérifier (26/11/2026)
 - **Avoir `A-2026-001` (−490 €) + facture `F-2026-012` (490 €) sur LAYONN INVEST** : faits sur la base d'un virement du 31/10/**2025** (« PAIEMENT LOGICIEL IA », facture `F-2025-001` « prospection commerciale »). Or la base Luma dit que la V1 de Lovexplorer (agent Céleste) vaut **450 € TTC, encaissés**, et sa proposition la date du 16/10/**2026**. L'identification V1 = F-2025-001 est donc probablement fausse. Les factures ont déjà été envoyées au client. À trancher avec Robin avant toute autre écriture.
 - Mot de passe du rôle `groupe_lecture` : tapé dans le chat par Robin (donc à changer) ; variable `COMPTA_LECTURE_URL` pas encore posée dans Vercel.
+
+## Feuille de route du comptable jusqu'à la production (28/11/2026)
+📱 = faisable par Robin depuis son téléphone.
+
+**A. Sécurité**
+1. Fusionner la PR n° 6 (outils Qonto en liste fermée, règles ask/deny) — Robin : « OK fusion » 📱
+2. Vérifier dans une session neuve que les outils interdits ont disparu — Claude
+3. Donner au comptable un accès en écriture limité aux seules tables `compta_*` (rôle dédié), au lieu de l'accès administrateur — Claude, OK de Robin pour la migration 📱
+
+**B. Données complètes**
+4. Skill `classer-mouvements` + règles par marchand — Claude, réponses de Robin 📱
+5. Importer tout l'historique Qonto (depuis 09/2025, entrées et sorties) dans `compta_mouvements`, classé — Claude
+6. Trancher les encaissements inconnus (Stripe, J. Jorge, Mlle Radisson, Mangopay, Mollie) — Robin 📱
+7. Harmonie Yacht : OK à la migration 📱, mot de passe du rôle `groupe_lecture_hy` (plus simple sur ordinateur), `HY_LECTURE_URL` dans Vercel ; puis carte CA Harmonie Yacht sans double comptage des versements SumUp — Robin puis Claude
+8. Synchro SumUp d'Harmonie Yacht : `SUMUP_MERCHANT_CODE` dans ses secrets Supabase — Robin / session Harmonie Yacht
+9. Revolut et DeBlock : export CSV depuis les applis → onglet Perso — Robin 📱 puis Claude
+
+**C. Automatique**
+10. Mise à jour chaque matin (tâche planifiée) : soldes et nouveaux mouvements depuis Qonto — Claude, OK de Robin 📱
+11. Brouillon de facture préparé dès qu'un virement client arrive, OK de Robin avant de finaliser — Claude
+12. Skill `justificatifs` : photo de ticket → jointe à la transaction Qonto — Claude, tickets de Robin 📱
+13. Skill `charges-fixes` + liste des abonnements, impôts, URSSAF — Robin dicte 📱, Claude écrit
+14. Skill `point-du-lundi` + tâche planifiée du lundi matin — Claude
+
+**D. Tableau de pilotage**
+15. Cartes restantes : CA Harmonie Yacht, CA total, dépenses par activité, dépenses perso, mouvements à classer, graphique par mois ; HT ou TTC — Claude
+16. Sécurité de la connexion avant d'ajouter des données (limite d'essais, code déjà utilisé refusé, `HG_TOTP_ENROLL` retiré) — Claude + Robin
+
+**E. Expert-comptable et conformité**
+17. Note à l'expert-comptable : F-2026-012 et avoir A-2026-001 à défaire, date de F-2026-013, HT/TTC, TVA des nuits à bord, mentions de la SAS, pénalités — Claude rédige, Robin envoie 📱
+18. Activer la plateforme agréée de Qonto (facture électronique) — Robin dans l'appli Qonto 📱
+
+**F. Telegram (le but final)**
+19. Manager sur le VPS, Telegram avec boutons OK / Non, mêmes garde-fous dans l'Agent SDK — Claude, choix du VPS par Robin
+20. Test de bout en bout : virement reçu → facture préparée → OK sur Telegram → PDF → tableau à jour — Claude + Robin 📱
