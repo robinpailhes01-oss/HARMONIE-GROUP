@@ -30,3 +30,8 @@ Préparé le 29/11/2026, choix confirmé le 30/11 : VPS + Claude Code + plugin T
 - Réponses : texte et fichiers (PDF de facture). Boutons : non précisé ; l'accord se donne en répondant `yes <code>` / `no <code>` (relais de permission, Claude Code 2.1.234 ou plus), à vérifier au premier test.
 - Jeton : `/telegram:configure <jeton>`, tapé par Robin dans le terminal du VPS (jamais dans le chat). Accès : appairage par code puis `/telegram:access policy allowlist` (Robin seul).
 - Qonto sur le VPS : connexion du MCP officiel à refaire là-bas (à vérifier à l'installation).
+
+## Qonto sur le VPS (vérifié le 30/11/2026, docs.qonto.com/mcp)
+- Adresse : `https://mcp.qonto.com/mcp` (HTTP). Connexion **OAuth seulement** (pas de clé API) : dans Claude Code, `/mcp` puis « Authenticate ». Le cas d'un serveur sans navigateur n'est pas documenté : à tester (copier le lien d'autorisation sur le téléphone).
+- **Nommer le serveur `Qonto`** (`claude mcp add --transport http Qonto https://mcp.qonto.com/mcp`) : les règles ask/deny de `.claude/settings.json` et la liste d'outils du comptable utilisent le préfixe `mcp__Qonto__`. Un autre nom les rendrait inopérantes.
+- Qonto ne permet pas de couper ses outils d'écriture côté serveur : la sécurité repose sur nos règles « deny », les droits OAuth accordés et la double authentification Qonto (aucun virement possible par le MCP).
