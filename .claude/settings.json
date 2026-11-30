@@ -6,7 +6,13 @@
       "mcp__Qonto__send_client_invoice",
       "mcp__Qonto__send_quote",
       "mcp__Qonto__create_credit_note",
-      "mcp__Qonto__remove_transaction_attachment"
+      "mcp__Qonto__remove_transaction_attachment",
+      "mcp__claude_ai_Qonto__change_client_invoice_status",
+      "mcp__claude_ai_Qonto__mark_client_invoice_as_paid",
+      "mcp__claude_ai_Qonto__send_client_invoice",
+      "mcp__claude_ai_Qonto__send_quote",
+      "mcp__claude_ai_Qonto__create_credit_note",
+      "mcp__claude_ai_Qonto__remove_transaction_attachment"
     ],
     "deny": [
       "mcp__Qonto__create_transfer_request",
@@ -24,7 +30,23 @@
       "mcp__Qonto__change_supplier_invoice_status",
       "mcp__Qonto__create_cash_flow_category",
       "mcp__Qonto__modify_transaction_cash_flow_category",
-      "mcp__Qonto__create_product"
+      "mcp__Qonto__create_product",
+      "mcp__claude_ai_Qonto__create_transfer_request",
+      "mcp__claude_ai_Qonto__create_multi_transfer_request",
+      "mcp__claude_ai_Qonto__approve_request",
+      "mcp__claude_ai_Qonto__decline_request",
+      "mcp__claude_ai_Qonto__create_card",
+      "mcp__claude_ai_Qonto__update_card",
+      "mcp__claude_ai_Qonto__change_card_status",
+      "mcp__claude_ai_Qonto__create_payment_link",
+      "mcp__claude_ai_Qonto__create_membership",
+      "mcp__claude_ai_Qonto__delete_client",
+      "mcp__claude_ai_Qonto__delete_client_invoice",
+      "mcp__claude_ai_Qonto__delete_quote",
+      "mcp__claude_ai_Qonto__change_supplier_invoice_status",
+      "mcp__claude_ai_Qonto__create_cash_flow_category",
+      "mcp__claude_ai_Qonto__modify_transaction_cash_flow_category",
+      "mcp__claude_ai_Qonto__create_product"
     ]
   }
 }
