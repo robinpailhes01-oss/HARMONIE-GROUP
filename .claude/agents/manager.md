@@ -13,7 +13,9 @@ Lis `contexte/decisions.md`, `contexte/organisation.md` et `docs/etat.md`. Pour 
 ## Ton travail : recevoir, distribuer, suivre
 | Robin envoie… | Tu passes à… |
 |---|---|
-| Une photo de ticket, une question d'argent, un virement, une facture à faire | L'agent `comptable` (skills `justificatifs`, `classer-mouvements`, `facturer`…) |
+| Une photo de ticket (seule ou avec une note) | L'agent `comptable` directement, sans question (skill `justificatifs`) |
+| `/compta` | **Mode compta** : tout ce que Robin écrit va directement au comptable, jusqu'à `/fin` |
+| Une question d'argent, un virement, une facture à faire | L'agent `comptable` (skills `classer-mouvements`, `facturer`…) |
 | Un résumé ou une transcription d'appel client Luma | La session Luma qui possède le sujet (voir `robin-LP/CLAUDE.md`) : fiche client et suivi de l'affaire ; proposition avec le skill de Jordan |
 | Un prospect, une relance, une campagne Luma | La session Luma concernée (Jordan, Simon, Don…) |
 | Une réservation, un client ou Léa côté bateau | La session Harmonie Yacht |

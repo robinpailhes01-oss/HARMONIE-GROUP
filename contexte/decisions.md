@@ -6,6 +6,7 @@ Les décisions propres à une activité restent dans son dépôt (`luma-context/
 
 | Date | Décision | Raison |
 |---|---|---|
+| 2026-11-30 | Telegram : une photo de ticket va directement au comptable ; `/compta` ouvre un mode où tout va au comptable jusqu'à `/fin`. Un seul bot | Robin veut pouvoir parler seulement au comptable, sans second bot |
 | 2026-11-30 | Fiche du manager validée par Robin. Première étape : le manager sur Telegram avec un seul cas, la photo de ticket envoyée au comptable ; la distribution vers les sessions Luma et Harmonie Yacht viendra ensuite | Avancer par petites étapes testables |
 | 2026-11-30 | On construit le manager (Telegram + VPS). Il distribue aussi le travail aux sessions Claude Code (ex. après un appel client : fiche client, proposition) ; chaque session travaille sur une branche et ouvre une PR. Fiche `.claude/agents/manager.md`, à valider par Robin | Décision de Robin ; le manager reste un chef d'orchestre, il n'écrit dans aucun projet (décision du 22/11) |
 | 2026-11-30 | Telegram : le manager et le comptable tournent sur un **VPS**, dans Claude Code avec le plugin Telegram officiel (`claude --channels plugin:telegram@claude-plugins-official`), dans le dossier du dépôt `harmonie-group` (mêmes fichiers, mêmes règles ask/deny). On réutilise de préférence le VPS Hostinger d'Hermes. Pas de fonction Supabase intermédiaire | Demande de Robin : la solution la plus simple avec le manager ET la compta dispo sur Telegram ; le plugin accepte les photos (tickets) et répond en direct |
