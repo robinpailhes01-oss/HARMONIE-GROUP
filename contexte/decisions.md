@@ -6,6 +6,7 @@ Les décisions propres à une activité restent dans son dépôt (`luma-context/
 
 | Date | Décision | Raison |
 |---|---|---|
+| 2026-11-30 | Sur le VPS, au début, **seul le connecteur Qonto** est ouvert ; les autres connecteurs claude.ai sont bloqués et seront rouverts un par un, au besoin, avec leurs garde-fous | Le manager tourne seul : chaque connecteur ouvert est un risque (mail envoyé, base modifiée). OK de Robin, ajustable |
 | 2026-11-30 | Telegram : une photo de ticket va directement au comptable ; `/compta` ouvre un mode où tout va au comptable jusqu'à `/fin`. Un seul bot | Robin veut pouvoir parler seulement au comptable, sans second bot |
 | 2026-11-30 | Fiche du manager validée par Robin. Première étape : le manager sur Telegram avec un seul cas, la photo de ticket envoyée au comptable ; la distribution vers les sessions Luma et Harmonie Yacht viendra ensuite | Avancer par petites étapes testables |
 | 2026-11-30 | On construit le manager (Telegram + VPS). Il distribue aussi le travail aux sessions Claude Code (ex. après un appel client : fiche client, proposition) ; chaque session travaille sur une branche et ouvre une PR. Fiche `.claude/agents/manager.md`, à valider par Robin | Décision de Robin ; le manager reste un chef d'orchestre, il n'écrit dans aucun projet (décision du 22/11) |
