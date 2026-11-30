@@ -6,6 +6,7 @@ Les décisions propres à une activité restent dans son dépôt (`luma-context/
 
 | Date | Décision | Raison |
 |---|---|---|
+| 2026-11-30 | On construit le manager (Telegram + VPS). Il distribue aussi le travail aux sessions Claude Code (ex. après un appel client : fiche client, proposition) ; chaque session travaille sur une branche et ouvre une PR. Fiche `.claude/agents/manager.md`, à valider par Robin | Décision de Robin ; le manager reste un chef d'orchestre, il n'écrit dans aucun projet (décision du 22/11) |
 | 2026-11-30 | Telegram : le manager et le comptable tournent sur un **VPS**, dans Claude Code avec le plugin Telegram officiel (`claude --channels plugin:telegram@claude-plugins-official`), dans le dossier du dépôt `harmonie-group` (mêmes fichiers, mêmes règles ask/deny). On réutilise de préférence le VPS Hostinger d'Hermes. Pas de fonction Supabase intermédiaire | Demande de Robin : la solution la plus simple avec le manager ET la compta dispo sur Telegram ; le plugin accepte les photos (tickets) et répond en direct |
 | 2026-11-30 | Un seul bot Telegram : celui du manager. Le test des tickets sans VPS utilise ce même bot (tâche planifiée qui le lit toutes les heures) ; le manager sur VPS le reprendra tel quel | Une seule porte d'entrée (décision du 22/11) |
 | 2026-11-30 | Le virement de 40 € du 27/11 vers Mme Cadot (compte TVA) est un remboursement de compte courant (Robin). Compte courant au 30/11 : 10 135 € | Confirmé par Robin |
