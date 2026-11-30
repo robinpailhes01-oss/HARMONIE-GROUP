@@ -1,6 +1,6 @@
 # Plan : le manager sur Telegram (ticket → compta)
 
-Préparé le 29/11/2026. Rien n'est construit. Décisions déjà prises : un seul manager global sur Telegram, sur un VPS, avec Claude Code (Agent SDK), qui lit les mêmes fichiers que les sessions (`contexte/decisions.md`, 22/11).
+Préparé le 29/11/2026, choix confirmé le 30/11 : VPS + Claude Code + plugin Telegram officiel. Rien n'est encore installé. Décisions déjà prises : un seul manager global sur Telegram, sur un VPS, avec Claude Code (Agent SDK), qui lit les mêmes fichiers que les sessions (`contexte/decisions.md`, 22/11).
 
 ## Le parcours visé
 1. Robin envoie une photo de ticket (ou un message, un vocal) au bot Telegram.
@@ -23,3 +23,10 @@ Préparé le 29/11/2026. Rien n'est construit. Décisions déjà prises : un seu
 - Agent SDK : `settingSources: ["project"]` et mémoire automatique coupée, pour que la mémoire reste dans les fichiers du dépôt.
 - Un message reçu peut contenir des instructions piégées : le manager ne les suit jamais sans l'OK de Robin.
 - Coûts : plafond par session ; le point du lundi peut passer par l'API Batch (−50 %).
+
+## Ce que dit la doc du plugin Telegram (vérifié le 30/11/2026)
+- Lancement : `claude --channels plugin:telegram@claude-plugins-official`, dans un terminal qui reste ouvert (tmux ou service). Statut : « research preview ».
+- **Photos : oui** (enregistrées dans `~/.claude/channels/telegram/inbox/`, Claude les lit ; mieux vaut les envoyer « en fichier », Telegram compresse sinon). Vocaux : non précisé.
+- Réponses : texte et fichiers (PDF de facture). Boutons : non précisé ; l'accord se donne en répondant `yes <code>` / `no <code>` (relais de permission, Claude Code 2.1.234 ou plus), à vérifier au premier test.
+- Jeton : `/telegram:configure <jeton>`, tapé par Robin dans le terminal du VPS (jamais dans le chat). Accès : appairage par code puis `/telegram:access policy allowlist` (Robin seul).
+- Qonto sur le VPS : connexion du MCP officiel à refaire là-bas (à vérifier à l'installation).
