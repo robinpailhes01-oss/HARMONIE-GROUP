@@ -6,6 +6,8 @@ Les décisions propres à une activité restent dans son dépôt (`luma-context/
 
 | Date | Décision | Raison |
 |---|---|---|
+| 2026-11-30 | Un seul bot Telegram : celui du manager. Le test des tickets sans VPS utilise ce même bot (tâche planifiée qui le lit toutes les heures) ; le manager sur VPS le reprendra tel quel | Une seule porte d'entrée (décision du 22/11) |
+| 2026-11-30 | Le virement de 40 € du 27/11 vers Mme Cadot (compte TVA) est un remboursement de compte courant (Robin). Compte courant au 30/11 : 10 135 € | Confirmé par Robin |
 | 2026-11-28 | Skill `facturer` validé par Robin | Validation demandée à la création du skill |
 | 2026-11-28 | Outils Qonto du comptable : liste fermée dans `comptable.md` (lecture, clients, brouillons de factures et devis, justificatifs). Finaliser, annuler, marquer payée, envoyer, créer un avoir, retirer un justificatif : **OK de Robin à chaque fois** (règle « ask » de `.claude/settings.json`). Virements, approbations, cartes, liens de paiement, membres, suppressions, catégories Qonto : **interdits** (règle « deny », qui s'applique aussi à toutes les sessions de ce dépôt) | Tâche 1 du 28/11, demandée par Robin : la sécurité par des règles, pas seulement par du texte |
 | 2026-11-26 | La compta (mouvements de toutes les banques, classement) vit dans le projet Supabase `harmonie-group` (`khmnmpyyjootyfiaywzp`, organisation LUMA AGENCE, créé le 23/11 par Robin). Tables préfixées `compta_`, séparées des tables `hg_` de l'équipe. Le tableau de pilotage lit cette base, pas la banque | Plusieurs banques à venir : tout regroupé, sans dépendre des bases de Luma ou d'Harmonie Yacht |
