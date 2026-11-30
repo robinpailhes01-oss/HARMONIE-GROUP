@@ -46,7 +46,23 @@
       "mcp__claude_ai_Qonto__change_supplier_invoice_status",
       "mcp__claude_ai_Qonto__create_cash_flow_category",
       "mcp__claude_ai_Qonto__modify_transaction_cash_flow_category",
-      "mcp__claude_ai_Qonto__create_product"
+      "mcp__claude_ai_Qonto__create_product",
+      "mcp__claude_ai_21ST_DEV",
+      "mcp__claude_ai_Buzzy",
+      "mcp__claude_ai_Claude_Docs",
+      "mcp__claude_ai_Dropbox",
+      "mcp__claude_ai_Figma",
+      "mcp__claude_ai_Gmail",
+      "mcp__claude_ai_Google_Calendar",
+      "mcp__claude_ai_Google_Drive",
+      "mcp__claude_ai_HeyGen",
+      "mcp__claude_ai_Higgflied",
+      "mcp__claude_ai_HyperFrames_by_HeyGen",
+      "mcp__claude_ai_Stewdio",
+      "mcp__claude_ai_Supabase",
+      "mcp__claude_ai_Vercel",
+      "mcp__claude_ai_Zernio",
+      "mcp__claude_ai_github"
     ]
   }
 }

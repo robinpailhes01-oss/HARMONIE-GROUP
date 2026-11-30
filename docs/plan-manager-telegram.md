@@ -47,3 +47,6 @@ Depuis la console du VPS (connecté en root) :
 7. Test : une photo de ticket envoyée au bot → jointe à la transaction Qonto.
 
 Points à vérifier pendant l'installation : nom exact du connecteur Qonto côté claude.ai (préfixe des outils), relais des demandes d'accord sur Telegram (Claude Code 2.1.234+), vocaux.
+
+## Connecteurs ouverts sur le VPS (décision du 30/11/2026)
+Étape 1 : **seulement Qonto**. Les autres connecteurs claude.ai (Gmail, Agenda, Drive, Supabase, Vercel, GitHub, Figma, Dropbox, Zernio, HeyGen…) sont bloqués par des règles « deny » `mcp__claude_ai_<Nom>` dans `.claude/settings.json`. **À vérifier à l'installation** avec `/mcp` : le nom exact de chaque connecteur ; un nom différent laisserait le connecteur ouvert. On en rouvre un quand le manager en a besoin, avec ses propres règles (ex. Gmail : OK de Robin avant tout envoi ; Supabase : rôle limité à la compta).
