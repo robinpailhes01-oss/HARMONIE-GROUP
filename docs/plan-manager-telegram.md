@@ -35,3 +35,15 @@ Préparé le 29/11/2026, choix confirmé le 30/11 : VPS + Claude Code + plugin T
 - Adresse : `https://mcp.qonto.com/mcp` (HTTP). Connexion **OAuth seulement** (pas de clé API) : dans Claude Code, `/mcp` puis « Authenticate ». Le cas d'un serveur sans navigateur n'est pas documenté : à tester (copier le lien d'autorisation sur le téléphone).
 - **Nommer le serveur `Qonto`** (`claude mcp add --transport http Qonto https://mcp.qonto.com/mcp`) : les règles ask/deny de `.claude/settings.json` et la liste d'outils du comptable utilisent le préfixe `mcp__Qonto__`. Un autre nom les rendrait inopérantes.
 - Qonto ne permet pas de couper ses outils d'écriture côté serveur : la sécurité repose sur nos règles « deny », les droits OAuth accordés et la double authentification Qonto (aucun virement possible par le MCP).
+
+## Installation pas à pas (préparée le 30/11/2026)
+Depuis la console du VPS (connecté en root) :
+1. `apt-get update -y && apt-get install -y gh git` puis `gh auth login --web` : GitHub affiche un **code à 8 caractères** ; Robin ouvre github.com/login/device sur son téléphone et le tape.
+2. `gh repo clone robinpailhes01-oss/HARMONIE-GROUP harmonie-group && cd harmonie-group`
+3. `bash scripts/vps/installer.sh` (Bun, Claude Code, plugin Telegram).
+4. `claude` : connexion avec le compte claude.ai (touche `c` pour copier le lien, l'ouvrir sur le téléphone, recoller le code). Les connecteurs claude.ai, dont **Qonto**, arrivent alors tout seuls (outils `mcp__claude_ai_Qonto__…`, couverts par nos règles ask/deny). Vérifier avec `/mcp` que Qonto est là et que les outils interdits n'apparaissent pas utilisables.
+5. Dans Claude : `/telegram:configure <jeton>` (Robin tape le jeton), puis appairage : Robin écrit au bot, recopie le code, `/telegram:access pair <code>` puis `/telegram:access policy allowlist`.
+6. `bash scripts/vps/demarrer.sh` : le manager tourne dans tmux (`claude --agent manager --channels …`).
+7. Test : une photo de ticket envoyée au bot → jointe à la transaction Qonto.
+
+Points à vérifier pendant l'installation : nom exact du connecteur Qonto côté claude.ai (préfixe des outils), relais des demandes d'accord sur Telegram (Claude Code 2.1.234+), vocaux.
