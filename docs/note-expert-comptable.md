@@ -31,10 +31,14 @@ Je reprends la compta d'Harmonie Group avec un outil qui lit Qonto. Avant d'alle
 - Depuis octobre 2025 : 13 300 € d'apports reçus, 3 125 € remboursés, soit **10 175 €** dus par la société.
 - Quelques remboursements portent le libellé « Envoyé depuis Qonto » au lieu de « remboursement compte courant ». Faut-il une convention de compte courant écrite, ou une pièce particulière pour ces mouvements ?
 
-## 7. Factures électroniques
+## 7. Dépenses personnelles payées par la société
+- Certaines dépenses privées passent par la carte de la société (exemple : un restaurant à deux le 28/11/2026, 165 € TTC, ticket joint dans Qonto). Elles sont rangées « perso » dans notre suivi.
+- Comment les régulariser : remboursement à la société, ou imputation sur le compte courant d'associé de Mme Cadot (10 135 € au 30/11) ? Quelle pièce garder ?
+
+## 8. Factures électroniques
 - Nous comptons utiliser la plateforme agréée de Qonto. Y a-t-il quelque chose à faire de votre côté, ou un format que vous attendez ?
 
-## 8. Ce que vous attendez de nous
+## 9. Ce que vous attendez de nous
 - Quels documents, à quel rythme (mensuel, trimestriel) et sous quel format (export Qonto, justificatifs) ?
 
 Merci beaucoup,
