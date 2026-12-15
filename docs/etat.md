@@ -65,3 +65,7 @@
 **F. Telegram (le but final)**
 19. Manager sur le VPS, Telegram avec boutons OK / Non, mêmes garde-fous dans l'Agent SDK — Claude, choix du VPS par Robin
 20. Test de bout en bout : virement reçu → facture préparée → OK sur Telegram → PDF → tableau à jour — Claude + Robin 📱
+
+## Factures de décembre 2026
+- 15/12 : facture d'acompte `F-2026-014` (SARL Domaine de la Tour - Montpellier, proposition 2026-11-D01, 250 € HT = 300 € TTC, 50 % de la mise en place), finalisée et **envoyée par mail** à contrat@domaine-de-la-tour-montpellier.fr (copie à Robin), sur son OK. Paiement pas encore reçu ; échéance 30/12. Solde de 300 € TTC à facturer à l'installation, en rappelant F-2026-014.
+- À vérifier : versement de 114,70 € de Mme Cadot le 03/12 (compte courant, pas encore en base) ; référence « SATD » sur un virement interne du 11/12 (saisie administrative ?), signalée à Robin.
